@@ -3,6 +3,19 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 [Semantic Versioning](https://semver.org/lang/id/).
 
+## [Unreleased]
+
+### Landing page & dokumentasi
+- Landing page dikembalikan ke tampilan sebelum revamp `126278c` (desain
+  poster lama dengan mockup HP), dashboard retail revamp tetap dipertahankan.
+- Aset Vite (`public/build`) dibuild ulang agar CSS portal kembali memuat
+  class landing lama.
+- `README.md`: daftar fitur dilengkapi seluruh modul berjalan (keuangan &
+  akuntansi, promo/loyalty lanjutan, CRM portal, API v1, CMS/PSEO white-label,
+  RBAC, otomasi & backup).
+- `docs/PRD.md`: ditambah catatan status fitur terkini dan penanda bahwa
+  sebagian batasan MVP historis sudah terlampaui.
+
 ## [2.14.0] - 2026-12-04
 
 ### Finalisasi (audit otonom penuh)

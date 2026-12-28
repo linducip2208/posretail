@@ -91,58 +91,110 @@ notifikasi memakai `App\Notifications\OperationalAlert`).
 ## Features
 
 ### Kasir / Point of Sale
-- Barcode scanner (via kamera / Bluetooth barcode gun)
-- Keranjang belanja dengan hold & recall transaksi
-- Multiple payment methods (tunai, QRIS, kartu, split payment)
-- Diskon per item & per transaksi (percentage / nominal)
-- Cetak struk thermal (ESC/POS) via Bluetooth / Wi-Fi
-- Refund & return transaksi
+- Barcode scanner (kamera / Bluetooth barcode gun) + pencarian produk
+- Keranjang belanja dengan hold, recall, dan split bill
+- Multiple payment methods (tunai, QRIS, kartu, transfer, split payment) + validasi voucher/promo
+- Diskon per item & per transaksi (percentage / nominal), bundle, volume pricing
+- Cetak struk thermal (ESC/POS) via Bluetooth / Wi-Fi + cetak label/barcode
+- Refund & return transaksi + retur supplier
+- Customer display ter-scope outlet
+- Mode offline PWA + antrean sinkronisasi transaksi
 
 ### Manajemen Produk & Inventori
-- Master produk dengan variant (warna, ukuran, SKU)
+- Master produk dengan variant (warna, ukuran, SKU) & harga bertingkat
 - Barcode generation & print
-- Kategori & brand management
-- Unit of measure (pcs, box, kg, liter, dll.)
-- Stok multi-outlet dengan transfer antar gudang/cabang
-- Stock opname periodik dengan approval
-- Low stock alert otomatis
-- Stock movement log (in, out, transfer, adjustment)
+- Kategori, brand, unit of measure (pcs, box, kg, liter, dll.) & konversi satuan
+- Stok multi-outlet, bin location, serial number, dan transfer antar gudang/cabang
+- Stock opname periodik + stock-take mobile dengan approval
+- Low stock alert otomatis + pemeriksaan kedaluwarsa produk
+- Stock movement log (in, out, transfer, adjustment) + write-off
+- Bahan baku (raw materials), assembly order / resep komponen, dan konsinyasi
 
 ### Customer & Loyalty
-- Database customer dengan riwayat transaksi
-- Customer grouping (member, reseller, wholesale)
-- Poin otomatis per transaksi
+- Database customer dengan riwayat transaksi + customer portal
+- Customer grouping (member, reseller, wholesale), deposit pelanggan, dan gift card
+- Poin otomatis per transaksi + birthday reward
 - Membership tier (Silver, Gold, Platinum)
 - Loyalty reward redemption
-- Customer communication log
+- Diskon, voucher/kupon, promo, bundle, dan harga grosir bertingkat
+- Customer communication log + broadcast WhatsApp
 
 ### Supplier & Purchasing
-- Supplier database dengan kontak & terms
-- Purchase order workflow
-- Penerimaan barang (goods receipt)
-- Hutang supplier tracking
-- Supplier performance report
+- Supplier database dengan kontak, kontrak, dan rating performa
+- Purchase requisition + purchase order workflow dengan approval
+- Penerimaan barang (goods receipt) + auto-PO untuk stok minimum
+- Hutang supplier tracking & pembayaran hutang
+- Retur supplier
+- Harga & volume pricing per supplier
 
-### Multi-Outlet
+### Multi-Outlet & Operasional
 - Kelola banyak outlet / cabang dalam satu sistem
-- Dashboard per outlet & konsolidasi
+- Dashboard per outlet & konsolidasi + perbandingan performa outlet
 - Transfer stok antar outlet
-- Perbandingan performa outlet
+- Shift kasir, register, dan cash management (buka/tutup kasir, selisih kas)
+- Absensi/kehadiran karyawan (clock-in / clock-out)
+- Pesanan marketplace & fulfillment
+
+### Keuangan & Akuntansi
+- Bagan akun (chart of accounts) + jurnal umum
+- Pencatatan pengeluaran (expenses) & anggaran (budgets)
+- Aset perusahaan & jadwal pemeliharaan
+- Rekening koran (bank statements) & kurs mata uang (exchange rates)
+- Cicilan/installment, piutang pelanggan, hutang supplier, tax invoice
+- Laporan laba rugi, neraca, arus kas, dan rekap pajak
+- Payment gateway dinamis (provider, preset, status transaksi, webhook)
 
 ### Laporan
-- Laporan penjualan harian / mingguan / bulanan
+- Laporan penjualan harian / mingguan / bulanan + laporan per item
 - Best seller & slow moving products
 - Profit margin per produk / kategori
-- Laporan kasir (shift summary)
-- Laporan stok & stock opname
-- Export PDF & Excel
+- Laporan kasir (shift summary) & pembatalan transaksi
+- Laporan stok, stock opname, dan arus stok
+- Laporan keuangan (laba rugi, neraca, arus kas), pajak, piutang, hutang
+- Laporan promo, pelanggan, dan laporan komprehensif
+- Export PDF & Excel/XLSX
 
-### Role-Based Access Control
+### CRM, Portal & Komunikasi
+- Portal pelanggan (login, registrasi, lookup, riwayat pesanan, unduh invoice, upload bukti bayar)
+- Notifikasi operasional (database-native) & pengaturan preferensi
+- Broadcast WhatsApp & template pesan
+- Reminder stok menipis, order pending, dan laporan harian otomatis
+
+### API & Aplikasi Mobile
+- REST API v1 (`/api/v1`) dengan Laravel Sanctum
+- Kontrak API untuk aplikasi Flutter Android (POS, produk, pelanggan, stok, PO, laporan, loyalty, dll.)
+- Checkout idempotent (`client_uuid`) + sync batch offline (maks. 50 order/batch)
+- Endpoint AJAX POS (produk, barcode, display) + customer display
+- Webhook payment gateway & marketplace
+- Dokumentasi API di `docs/API.md` dan UI `/docs/api`
+
+### Website, CMS & White-Label
+- Manajemen identitas brand (nama, logo, favicon, warna, kontak, sosial media)
+- Pengaturan website: homepage, banner, menu, halaman statis, artikel, media
+- Blog publik + kategori + feed XML
+- Programmatic SEO (PSEO): halaman kota, industri, fitur, perbandingan, harga
+- Dokumentasi publik (`/docs`), sitemap, robots.txt, `llms.txt`, `llms-full.txt`
+- IndexNow & Google Indexing API otomatis
+- Lisensi white-label v3 (pairing wizard `__pair`, lock terenkripsi, gate web & API)
+- PWA (manifest, service worker, mode offline)
+
+### Role-Based Access Control & Keamanan
 - Owner — full access + dashboard konsolidasi
 - Manager — kelola stok, harga, supplier, laporan
 - Admin — input data master, kelola customer
 - Kasir — POS transaksi saja (terbatas)
-- Setiap aksi tercatat di audit log
+- Gudang — inventori, stok, transfer
+- Role & permission granular + manajemen user/tim
+- Scope outlet per user, audit log, dan proteksi aksi sensitif
+- Reset password mandiri via email
+- Mode demo aman untuk production (kredensial demo digate & command disable akun demo)
+
+### Otomasi & Backup
+- Scheduler 13 job: notifikasi pending, update promo/voucher, eskalasi order jatuh tempo
+- Backup database harian (lokal, retensi 30 file) + cloud backup (S3/DigitalOcean Spaces)
+- Arsip/purge audit log & notifikasi lama
+- Cek kedaluwarsa produk, auto-PO stok minimum, laporan harian otomatis
+- Reminder stok menipis & order pending, birthday reward otomatis
 
 ---
 

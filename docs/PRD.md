@@ -3,6 +3,13 @@
 
 > **DOKUMEN HISTORIS** — PRD awal era panel Filament. Implementasi berjalan
 > memakai UI tunggal Tillora (`/app`); panel Filament dihapus penuh (v2.13.0).
+>
+> **Status fitur terkini (Desember 2026):** daftar fitur aktual ada di
+> [`README.md`](../README.md#features). Modul yang sudah berjalan di luar cakupan
+> PRD awal antara lain: keuangan & akuntansi (COA, jurnal, laba rugi, neraca,
+> arus kas, pajak), promo/voucher/bundle/volume pricing, CRM portal pelanggan,
+> absensi, shift & cash management, payment gateway + webhook, marketplace
+> order, API v1 lengkap, serta CMS/website white-label + PSEO.
 
 ---
 
@@ -699,6 +706,11 @@ Print Struk / Kirim WA / Selesai
 5. QRIS diasumsikan menggunakan QR statis (merchant display) — tidak ada integrasi callback pembayaran di fase MVP
 
 ### Batasan (Out of Scope MVP)
+
+> **Catatan (Desember 2026):** beberapa poin di bawah adalah batasan MVP awal
+> dan sudah terlampaui oleh implementasi berjalan — lihat catatan status fitur
+> terkini di atas dan [`README.md`](../README.md#features) untuk daftar aktual.
+
 1. **Tidak ada Fitur Akuntansi Ganda (Double Entry)** — Hanya pencatatan hutang piutang sederhana. COA dan jurnal penuh di luar scope MVP.
 2. **Tidak ada Integrasi e-Commerce** — Tidak ada sinkronisasi stok dengan Shopee/Tokopedia/dll.
 3. **Tidak ada HR & Payroll** — Tidak ada modul penggajian, absensi, dll.
