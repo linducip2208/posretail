@@ -15,6 +15,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
   RBAC, otomasi & backup).
 - `docs/PRD.md`: ditambah catatan status fitur terkini dan penanda bahwa
   sebagian batasan MVP historis sudah terlampaui.
+- `docs/README.md`: indeks panduan baca dokumentasi — memisahkan dokumen
+  aktif vs historis, dilengkapi urutan baca untuk pembeli & developer.
 
 ## [2.14.0] - 2026-12-04
 

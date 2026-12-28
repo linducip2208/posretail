@@ -200,13 +200,26 @@ notifikasi memakai `App\Notifications\OperationalAlert`).
 
 ## Documentation
 
+> Bingung mau baca dokumen yang mana? Lihat panduan indeks di
+> [`docs/README.md`](docs/README.md) — memisahkan dokumen aktif dan historis.
+
 | Dokumen | Path |
 |----------|------|
-| Product Requirements | [docs/PRD.md](docs/PRD.md) |
-| Entity Relationship Diagram | [docs/ERD.md](docs/ERD.md) |
-| Architecture Guide | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Deployment Guide | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Indeks & panduan baca | [docs/README.md](docs/README.md) |
+| Fitur & Quick Start | [README.md](README.md) |
+| Deployment Guide | [DEPLOYMENT.md](DEPLOYMENT.md) |
+| Runbook rilis | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | API Documentation | [`docs/API.md`](docs/API.md) + UI di `/docs/api` |
+| Kontrak API Mobile | [docs/API_CONTRACT_MOBILE_PARITY.md](docs/API_CONTRACT_MOBILE_PARITY.md) |
+| Testing | [docs/TESTING.md](docs/TESTING.md) |
+| CMS & White-Label Guide | [docs/CMS_WHITE_LABEL_USER_GUIDE.md](docs/CMS_WHITE_LABEL_USER_GUIDE.md) |
+| Lisensi & Bisnis | [docs/LICENSE_BUSINESS_RULES.md](docs/LICENSE_BUSINESS_RULES.md) |
+| Entity Relationship Diagram | [docs/ERD.md](docs/ERD.md) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
+
+Dokumen historis (PRD awal, arsitektur era Filament, scorecard lama, dll.) sudah
+diberi banner `DOKUMEN HISTORIS` dan dicantumkan di indeks `docs/README.md` agar
+tidak dijadikan acuan implementasi.
 
 ---
 
